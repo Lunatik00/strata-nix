@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "strata-src": "strata-src"
+      }
+    },
+    "strata-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796672386,
+        "narHash": "sha256-FpwXWp22qy1a3fnTytGRyxDM6valejG572HRQVGGgbg=",
+        "owner": "alesha-pro",
+        "repo": "Strata",
+        "rev": "ead3842d1a8f8020e54ddaa24da26d77bce071ca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alesha-pro",
+        "repo": "Strata",
+        "rev": "ead3842d1a8f8020e54ddaa24da26d77bce071ca",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
