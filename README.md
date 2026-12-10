@@ -48,7 +48,45 @@ docker run --rm -v ./models/qwen4-gsq:/opt/strata/qwen4-gsq -v ./models/packs:/o
 
 The same two steps work for Unsloth's `UD-IQ4_XS` (19 GB, fills a 24 GB card).
 
-## Run
+## Run as a NixOS service
+
+`nixosModules.default` adds `services.strata`: one systemd unit `strata-<name>.service` per instance,
+all on the same port and conflicting with each other, so starting one stops the other. Each
+instance's `settings` is the server's JSON config; the module fills in `exe`, `cwd` and `log`, links
+the package layout into `/var/lib/strata` so stock relative paths (`terminal/data/...`) still work,
+reads the API key through `LoadCredential`, and caps memory with `MemoryMax`.
+
+```nix
+{
+  inputs.strata-nix.url = "github:Lunatik00/strata-nix";
+  # ...
+  modules = [
+    strata-nix.nixosModules.default
+    {
+      services.strata = {
+        enable = true;
+        apiKeyFile = "/run/secrets/strata-api-key";
+        autoStart = "small";                 # or null
+        memoryMax = "19G";
+        instances.small.settings = {
+          args = [ "--pack" "/models/packs/qwen4-gsq-iq3xxs" "--native" "/models/qwen4-gsq/...-trunk40.gguf"
+                   "--ple-gguf" "/ssd/ngram/Qwen4-35B-A3B-ngram-IQ4_NL.gguf" "--ple-io" "direct" /* ... */ ];
+          vision = { mmproj = "/models/qwen4-gsq/mmproj-F16.gguf"; model = "/models/qwen4-gsq/...-trunk40.gguf"; gpu = false; };
+          tokenizer = "/models/packs/qwen4-gsq-iq3xxs/tokenizer";
+          model_name = "qwen4-35b-a3b";
+        };
+        instances.big.settings = { /* another build */ };
+      };
+    }
+  ];
+}
+```
+
+The default user is a `strata` system user; set `services.strata.user` to an account that can read
+the model files if they live elsewhere. Start and stop with `systemctl start strata-small` /
+`systemctl stop strata-small`.
+
+## Run with Docker
 
 ```yaml
 services:

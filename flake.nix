@@ -40,6 +40,7 @@
       inherit strata image;
       default = strata;
     };
+    nixosModules.default = import ./nix/module.nix {inherit self;};
     formatter.${system} = pkgs.alejandra;
   };
 }
